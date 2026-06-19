@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Support</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="left">
+
+        <h1>Customer Support</h1>
+
+        <p class="subtitle">
+            Facing an issue with your order? Submit your query and our support team will assist you as soon as possible.
+        </p>
+
+        <div class="line"></div>
+
+        <form action="" method="post">
+            {% csrf_token %}
+
+            <input type="text"
+                   name="name"
+                   placeholder="Your Name"
+                   required>
+
+            <input type="email"
+                   name="mail"
+                   placeholder="Your Email"
+                   required>
+
+            <textarea name="a"
+                      placeholder="Describe Your Query"
+                      required></textarea>
+
+            <button type="submit">
+                Submit →
+            </button>
+
+            {% for i in messages %}
+                <p class="{{ i.tags }}">{{ i }}</p>
+            {% endfor %}
+
+        </form>
+
+    </div>
+
+    <div class="right">
+        <img src="{% static 'images\img.png' %}" alt="Customer Support">
+    </div>
+
+</div>
+
+</body>
+</html>
